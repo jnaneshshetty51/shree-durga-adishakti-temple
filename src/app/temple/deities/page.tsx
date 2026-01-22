@@ -19,10 +19,13 @@ export default function DeitiesPage() {
       </Section>
 
       <Section background="white">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {deities.map((deity) => (
-            <Card key={deity.id} className="hover:shadow-lg transition-shadow">
-              <CardHeader>
+            <Card
+              key={deity.id}
+              className="h-full flex flex-col hover:scale-105 hover:shadow-2xl hover:z-10 transition-all duration-300 ease-in-out cursor-pointer"
+            >
+              <CardHeader className="flex-shrink-0">
                 <div className="relative w-full h-64 mb-4 rounded-lg overflow-hidden bg-temple-off-white">
                   {deity.image ? (
                     <Image
@@ -42,17 +45,23 @@ export default function DeitiesPage() {
                 </div>
                 <CardTitle>{deity.name}</CardTitle>
               </CardHeader>
-              <CardContent>
-                <CardDescription className="mb-4">{deity.description}</CardDescription>
-                <div className="space-y-2">
-                  <div>
-                    <h4 className="font-semibold text-temple-maroon mb-1">Festivals:</h4>
-                    <p className="text-sm text-gray-600">{deity.festivals.join(', ')}</p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-temple-maroon mb-1">Special Days:</h4>
-                    <p className="text-sm text-gray-600">{deity.specialDays.join(', ')}</p>
-                  </div>
+              <CardContent className="flex-grow flex flex-col">
+                <CardDescription className="mb-4">
+                  {deity.description}
+                </CardDescription>
+                <div className="space-y-2 mt-auto">
+                  {deity.festivals && deity.festivals.length > 0 && (
+                    <div>
+                      <h4 className="font-semibold text-temple-maroon mb-1">Festivals:</h4>
+                      <p className="text-sm text-gray-600">{deity.festivals.join(', ')}</p>
+                    </div>
+                  )}
+                  {deity.specialDays && deity.specialDays.length > 0 && (
+                    <div>
+                      <h4 className="font-semibold text-temple-maroon mb-1">Special Days:</h4>
+                      <p className="text-sm text-gray-600">{deity.specialDays.join(', ')}</p>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
