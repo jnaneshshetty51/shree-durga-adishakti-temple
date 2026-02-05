@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import Textarea from '@/components/ui/Textarea'
+import { getAdminPath } from '@/lib/utils'
 
 const ritualSchema = z.object({
   name: z.string().min(3, 'Name must be at least 3 characters'),
@@ -73,7 +74,7 @@ export default function EditRitualPage() {
       })
 
       if (res.ok) {
-        router.push('/admin/rituals')
+        router.push(getAdminPath('rituals'))
       } else {
         alert('Failed to update ritual')
       }

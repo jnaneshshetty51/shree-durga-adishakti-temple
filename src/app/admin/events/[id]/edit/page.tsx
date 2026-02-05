@@ -10,6 +10,7 @@ import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import Textarea from '@/components/ui/Textarea'
 import Select from '@/components/ui/Select'
+import { getAdminPath } from '@/lib/utils'
 
 const eventSchema = z.object({
   title: z.string().min(3, 'Title must be at least 3 characters'),
@@ -79,7 +80,7 @@ export default function EditEventPage() {
       })
 
       if (res.ok) {
-        router.push('/admin/events')
+        router.push(getAdminPath('events'))
       } else {
         alert('Failed to update event')
       }

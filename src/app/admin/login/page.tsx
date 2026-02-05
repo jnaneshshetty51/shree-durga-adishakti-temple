@@ -29,7 +29,11 @@ export default function AdminLoginPage() {
       if (result?.error) {
         setError(result.error)
       } else {
-        router.push('/admin/dashboard')
+        // Redirect to dashboard - works on both subdomain and /admin routes
+        const isAdminSubdomain = typeof window !== 'undefined' && 
+          (window.location.hostname === 'admin.shreedurgaadishakthi.in' || 
+           window.location.hostname.startsWith('admin.'))
+        router.push(isAdminSubdomain ? '/dashboard' : '/admin/dashboard')
         router.refresh()
       }
     } catch (err) {

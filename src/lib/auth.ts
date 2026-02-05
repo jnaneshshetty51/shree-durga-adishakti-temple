@@ -88,7 +88,24 @@ export const authOptions: NextAuthOptions = {
     maxAge: 30 * 24 * 60 * 60, // 30 days
   },
   pages: {
-    signIn: '/admin/login',
+    signIn: '/login',
+  },
+  cookies: {
+    sessionToken: {
+      name: process.env.NODE_ENV === 'production' 
+        ? `__Secure-next-auth.session-token`
+        : `next-auth.session-token`,
+      options: {
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        secure: process.env.NODE_ENV === 'production',
+        // Set domain for subdomain support in production
+        domain: process.env.NODE_ENV === 'production' 
+          ? '.shreedurgaadishakthi.in'
+          : undefined,
+      },
+    },
   },
   callbacks: {
     async jwt({ token, user }) {
@@ -106,6 +123,8 @@ export const authOptions: NextAuthOptions = {
       return session
     },
   },
-  secret: process.env.NEXTAUTH_SECRET || 'your-secret-key-change-in-production',
+  secret: process.env.NEXTAUTH_SECRET || (process.env.NODE_ENV === 'production' 
+    ? (() => { throw new Error('NEXTAUTH_SECRET is required in production') })()
+    : 'dev-secret-key-change-in-production'),
 }
 

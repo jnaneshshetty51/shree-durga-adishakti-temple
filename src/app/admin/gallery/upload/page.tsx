@@ -10,6 +10,7 @@ import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import Textarea from '@/components/ui/Textarea'
 import Select from '@/components/ui/Select'
+import { getAdminPath } from '@/lib/utils'
 
 const uploadSchema = z.object({
   file: z.any().refine((file) => file?.length > 0, 'File is required'),
@@ -69,7 +70,7 @@ export default function UploadGalleryPage() {
       })
 
       if (saveRes.ok) {
-        router.push('/admin/gallery')
+        router.push(getAdminPath('gallery'))
       } else {
         alert('Failed to save image')
       }

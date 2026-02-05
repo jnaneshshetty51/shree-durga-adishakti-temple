@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import Textarea from '@/components/ui/Textarea'
+import { getAdminPath } from '@/lib/utils'
 
 const deitySchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -78,7 +79,7 @@ export default function EditDeityPage() {
       })
 
       if (res.ok) {
-        router.push('/admin/deities')
+        router.push(getAdminPath('deities'))
       } else {
         alert('Failed to update deity')
       }

@@ -8,6 +8,34 @@ const nextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        // Rewrite admin subdomain routes to /admin routes
+        {
+          source: '/:path*',
+          has: [
+            {
+              type: 'host',
+              value: 'admin.shreedurgaadishakthi.in',
+            },
+          ],
+          destination: '/admin/:path*',
+        },
+        // For local development with admin.localhost
+        {
+          source: '/:path*',
+          has: [
+            {
+              type: 'host',
+              value: 'admin.localhost',
+            },
+          ],
+          destination: '/admin/:path*',
+        },
+      ],
+    }
+  },
   async headers() {
     return [
       {
