@@ -92,6 +92,9 @@ export async function getFileUrl(objectName: string, expiry: number = 7 * 24 * 6
   try {
     // For public files, return direct URL
     if (objectName.startsWith('public/')) {
+      if (process.env.MINIO_PUBLIC_URL) {
+        return `${process.env.MINIO_PUBLIC_URL}/${BUCKET_NAME}/${objectName}`
+      }
       const protocol = process.env.MINIO_USE_SSL === 'true' ? 'https' : 'http'
       const port = process.env.MINIO_PORT || '9000'
       const endpoint = process.env.MINIO_ENDPOINT || 'localhost'

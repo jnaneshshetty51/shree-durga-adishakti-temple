@@ -17,9 +17,9 @@ async function createAdmin() {
   try {
     console.log('🔐 Create Admin User\n')
 
-    const name = await question('Name: ')
-    const email = await question('Email: ')
-    const password = await question('Password: ')
+    const name = process.env.ADMIN_NAME || (await question('Name: '))
+    const email = process.env.ADMIN_EMAIL || (await question('Email: '))
+    const password = process.env.ADMIN_PASSWORD || (await question('Password: '))
 
     if (!name || !email || !password) {
       console.error('❌ All fields are required')
